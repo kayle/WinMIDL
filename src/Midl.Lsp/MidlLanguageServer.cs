@@ -122,7 +122,7 @@ public sealed partial class MidlLanguageServer
 
 
         // Block analysis-heavy textDocument requests for decompiled WinMD documents.
-        // Allow through: semantic tokens, hover, document symbols, folding, open/change/close.
+        // Allow through: semantic tokens, hover, definition, document symbols, folding, open/change/close.
         if (method.StartsWith("textDocument/"))
         {
             var docUri = @params?.TryGetProperty("textDocument", out var td) == true
@@ -131,7 +131,7 @@ public sealed partial class MidlLanguageServer
             if (docUri != null && docUri.StartsWith("midl-winmd:", StringComparison.OrdinalIgnoreCase))
             {
                 bool allowed = method is "textDocument/didOpen" or "textDocument/didChange" or "textDocument/didClose"
-                    or "textDocument/semanticTokens/full" or "textDocument/hover"
+                    or "textDocument/semanticTokens/full" or "textDocument/hover" or "textDocument/definition"
                     or "textDocument/documentSymbol" or "textDocument/foldingRange";
                 if (!allowed)
                 {

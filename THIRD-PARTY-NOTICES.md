@@ -14,6 +14,7 @@ The following direct package dependencies were found in project files at the tim
 |---|---:|---|
 | coverlet.collector | 6.0.0, 6.0.4 | Test coverage collection |
 | Microsoft.NET.Test.Sdk | 17.8.0, 17.14.1 | .NET test infrastructure |
+| Microsoft.VisualStudio.LanguageServer.Client | 18.12.55 | Visual Studio extension tests |
 | Microsoft.VisualStudio.SDK | 18.12.1606 | Visual Studio extension SDK |
 | Microsoft.VisualStudio.Sdk.Build | 18.11.1098 | Visual Studio extension project SDK |
 | Microsoft.VSSDK.BuildTools | 18.12.1606 | Visual Studio extension build tooling |

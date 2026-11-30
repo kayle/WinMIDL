@@ -4,6 +4,7 @@
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
+using Midl.Lsp.Handlers;
 
 namespace Midl.Lsp;
 
@@ -94,17 +95,8 @@ public sealed partial class MidlLanguageServer
         if (string.IsNullOrEmpty(uri) || !uri.StartsWith("midl-winmd:", StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("Expected a midl-winmd document URI.", nameof(@params));
 
-        // URI format: midl-winmd:///path/to/file.winmd/Namespace
-        string rawPath = Uri.UnescapeDataString(uri["midl-winmd:".Length..].TrimStart('/'));
-        int winmdIdx = rawPath.IndexOf(".winmd", StringComparison.OrdinalIgnoreCase);
-        if (winmdIdx < 0)
+        if (!WinMdNavigator.TryParseWinMdUri(uri, out var winmdPath, out var nsFilter))
             throw new ArgumentException("The URI must contain a .winmd path.", nameof(@params));
-
-        string winmdPath = rawPath[..(winmdIdx + 6)];
-        string? nsFilter = null;
-        string remainder = rawPath[(winmdIdx + 6)..];
-        if (remainder.StartsWith('/') && remainder.Length > 1)
-            nsFilter = remainder[1..];
 
         Midl.CodeGen.Decompiler.WinMdDecompiler decompiler = new();
         string decompiled = decompiler.Decompile(winmdPath, nsFilter);

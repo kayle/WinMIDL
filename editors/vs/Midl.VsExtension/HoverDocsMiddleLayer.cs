@@ -20,10 +20,10 @@ namespace Midl.VsExtension
         private static readonly Regex LearnLinkRegex = new(
             @"\[📖 View on Microsoft Learn\]\(command:midl\.openDocs\?([^)]+)\)", RegexOptions.Compiled);
         private static readonly Regex DescriptionMetaRegex = new(
-            "<meta\\s+name=[\"']description[\"']\\s+content=[\"']([^\"']+)[\"']",
+            "<meta\\s+name=[\"']description[\"']\\s+content=(?<quote>[\"'])(?<description>.*?)\\k<quote>",
             RegexOptions.IgnoreCase | RegexOptions.Compiled);
         private static readonly Regex DescriptionMetaReversedRegex = new(
-            "content=[\"']([^\"']+)[\"']\\s+name=[\"']description[\"']",
+            "content=(?<quote>[\"'])(?<description>.*?)\\k<quote>\\s+name=[\"']description[\"']",
             RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         private readonly Func<string, Task<string>> getHtml;
@@ -129,7 +129,7 @@ namespace Midl.VsExtension
             if (!meta.Success)
                 meta = DescriptionMetaReversedRegex.Match(html);
 
-            string description = meta.Success ? WebUtility.HtmlDecode(meta.Groups[1].Value) : string.Empty;
+            string description = meta.Success ? WebUtility.HtmlDecode(meta.Groups["description"].Value) : string.Empty;
             if (description.Length > MaxDescriptionLength)
                 description = description.Substring(0, MaxDescriptionLength - 3) + "...";
 
